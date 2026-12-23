@@ -1,0 +1,3 @@
+Binary Brain Institute Management System (BB-IMS: CustomTkinter desktop client with global search, React 19 web dashboard, and student dropout risk cards.
+
+https://github.com/themanoj-025/Institute-Management-System
