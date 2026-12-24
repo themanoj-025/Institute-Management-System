@@ -1,5 +1,12 @@
 # Binary Brain Institute Management System (BB-IMS)
 
+<p align="center">
+  <a href="./brag-output/brag-readme.mp4">
+    <img src="./brag-output/teaser.gif" alt="Binary Brain Institute Management System (BB-I launch video preview" width="100%" />
+  </a>
+</p>
+
+
 [![CI](https://img.shields.io/github/actions/workflow/status/themanoj-025/Institute-Management-System/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/themanoj-025/Institute-Management-System/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg?style=flat-square)](https://www.python.org/)
