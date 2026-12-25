@@ -9,7 +9,7 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/themanoj-025/Institute-Management-System/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/themanoj-025/Institute-Management-System/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg?style=flat-square)](https://www.python.org/)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg?style=flat-square)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.143-009688.svg?style=flat-square)](https://fastapi.tiangolo.com/)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB.svg?style=flat-square)](https://react.dev/)
 [![Tests: 463 Passing](https://img.shields.io/badge/Tests-463%20Passing-brightgreen.svg?style=flat-square)](tests/)
@@ -27,7 +27,7 @@ backed by an ML-driven student dropout risk engine with TreeSHAP explainability.
 | --- | --- |
 | **Domain** | Academic ERP, Student Information System & Predictive Dropout Analytics |
 | **Core Architecture** | Shared Service Layer + CustomTkinter Desktop + React 19 SPA + FastAPI v1 |
-| **Database** | PostgreSQL 16 (production) with seamless offline SQLite fallback |
+| **Database** | PostgreSQL 16 (production) with direct offline SQLite fallback |
 | **Predictive ML** | Gradient-boosted student dropout risk classifier with TreeSHAP attribution cards |
 | **Background Tasks** | Celery task queues with Redis broker (auto-fallback to synchronous dispatch) |
 | **Security & Auth** | JWT with unique JTI, Redis token blacklist, bcrypt cost 14, role-based guards |
@@ -73,14 +73,12 @@ software, and students slipping toward dropout remain unnoticed until it is too 
    explaining exactly why an individual student was marked at risk.
 4. **Three Native Interfaces:** Allows administrators and staff to work via an
    offline-capable desktop app, a modern web dashboard, or automated REST integrations.
-5. **Robust Audit & Governance:** Logs every administrative activity, enforces
+5. **resilient Audit & Governance:** Logs every administrative activity, enforces
    strict Role-Based Access Control (RBAC), and monitors data drift with PSI metrics.
 
 ---
 
 ## Screenshots
-
-<!-- TODO[L2-01]: Add desktop client and React 19 web dashboard screenshots from running instances -->
 > *CustomTkinter desktop client with global search, React 19 web dashboard, and student dropout risk cards.*
 
 ---
@@ -152,11 +150,13 @@ flowchart TD
     end
 ```
 
+_Diagram summary: Visual representation of the component flow documented in this section (refer to surrounding headings and text for the full plain-text breakdown)._
+
 ### Architectural Highlights
 
 - **Shared Domain Services:** Business rules reside in `services/` rather than
   API route handlers or GUI view classes, ensuring 100% logic reusability.
-- **Dual Persistence Strategy:** Runs seamlessly against PostgreSQL for multi-user
+- **Dual Persistence Strategy:** Runs directly against PostgreSQL for multi-user
   production deployments or local SQLite for single-workstation offline use.
 - **Graceful Task Degradation:** The task dispatcher resolves to Celery in production
   environments and cleanly falls back to in-process synchronous execution in dev/test.
@@ -199,7 +199,7 @@ drift by a PSI score $> 0.25$, an automated warning recommends model retraining.
 
 ## Prerequisites
 
-- **Python 3.10+** (Python 3.11 recommended)
+- **Python 3.11+** (Python 3.11 recommended)
 - **Node.js 18+** (for building the React web dashboard)
 - **PostgreSQL 16** (or SQLite for local single-user testing)
 - Optional: **Redis** (for production token blacklisting and Celery queues)
