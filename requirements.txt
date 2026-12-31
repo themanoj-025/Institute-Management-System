@@ -31,17 +31,17 @@ xgboost>=3.2.0,<4.0.0
 shap>=0.51.0,<1.0.0
 email-validator~=2.4.0
 httpx<0.30.0
-prometheus_client>=0.26.0,<1.0.0
+prometheus_client>=0.27.0,<1.0.0
 structlog>=26.1.0,<27.0
 opentelemetry-api>=1.46.2,<2.0.0
-opentelemetry-sdk>=1.46.1,<2.0.0
+opentelemetry-sdk>=1.46.2,<2.0.0
 opentelemetry-instrumentation-fastapi>=0.67b1,<1.0.0
-opentelemetry-exporter-otlp>=1.46.1,<2.0.0
+opentelemetry-exporter-otlp>=1.46.2,<2.0.0
 psycopg2-binary>=2.9.13,<3.0.0
 celery>=5.7.0,<6.0.0
-redis>=8.2.0,<9.0.0
+redis>=8.2.1,<9.0.0
 # Circuit breaker around the Redis blacklist fast-path (api/resilience.py)
 pybreaker>=1.4.1,<2.0.0
-ruff>=0.17.7,<1.0.0
+ruff>=0.17.8,<1.0.0
 bandit>=1.9.4,<2.0.0
 coverage>=7.18.0,<8.0.0
