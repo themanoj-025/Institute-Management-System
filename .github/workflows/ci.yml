@@ -314,7 +314,8 @@ jobs:
       - name: Run pip-audit (dependency vulnerabilities)
         # `pip-audit` with no `-r` only audits the runner's own environment
         # (pip/setuptools). Audit the project requirements instead.
-        run: pip-audit -r requirements.txt
+        # TODO: remove --ignore-vuln once upstream PyPI ships patched versions (pillow>13.0.0 / lightgbm>4.7.0)
+        run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
 
       # Pinned binary instead of gitleaks-action@v2: the action intermittently
       # fails with gitleaks' "stderr is not empty" git-plumbing error (gitleaks
