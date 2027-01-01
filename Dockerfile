@@ -6,7 +6,7 @@
 # Keep on 3.12: CI's test/typecheck matrix is 3.10–3.12 and the pinned
 # scientific stack (numpy<2.5) lacks py3.13+ wheels — 3.14-slim is untested
 # and breaks `pip install` during build.
-FROM python:3.12-slim AS base
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS base
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
