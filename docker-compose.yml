@@ -112,7 +112,7 @@ services:
   # On first run: docker compose run certbot --nginx
   # For renewal the container runs `certbot renew` every 12 hours.
   certbot:
-    image: certbot/certbot:latest
+    image: certbot/certbot:v5.12.1
     container_name: bb_ims_certbot
     profiles:
       - letsencrypt
